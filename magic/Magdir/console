@@ -1471,3 +1471,12 @@
 0	string	RNCD	Mii character data
 # Mii database (Wii)
 0	string	RNOD	Mii database entry
+
+#------------------------------------------------------------------------------
+# paramsfo: file(1) magic for Sony PlayStation SFO (System File Object) files.
+# From: David Korth <gerbilsoft@gerbilsoft.com>
+# Reference: https://www.psdevwiki.com/ps3/PARAM.SFO
+#
+0	ubelong	0x00505346	Sony PlayStation SFO file
+!:ext	sfo
+!:mime	application/x-playstation-sfo
