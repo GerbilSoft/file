@@ -857,19 +857,19 @@
 0               string                  CISO
 # Match CISO version 1 with ISO-9660 sector size
 >20             ubyte                   <2
->>16            ulelong                 =2048           CSO v1 disk image
+>>16            ulelong                 =2048           PlayStation Portable CSO v1 disc image
 !:mime  application/x-compressed-iso
 !:ext   ciso/cso
->>>8            ulequad                 x               \b, original size %llu bytes
->>>16           ulelong                 x               \b, datablock size %u bytes
+>>>8            ulequad                 >0              \b, original size %llu bytes
+>>>16           ulelong                 >0              \b, datablock size %u bytes
 # Match CISO version 2
 >20             ubyte                   =2
 >>22            uleshort                =0
->>>4            ulelong                 =24             CSO v2 disk image
+>>>4            ulelong                 =24             PlayStation Portable CSO v2 disc image
 !:mime  application/x-compressed-iso
 !:ext   ciso/cso
->>>>8           ulequad                 x               \b, original size %llu bytes
->>>>16          ulelong                 x               \b, datablock size %u bytes
+>>>>8           ulequad                 >0              \b, original size %llu bytes
+>>>>16          ulelong                 >0              \b, datablock size %u bytes
 # Type: Nintendo GameCube/Wii disc image (CISO format)
 # NOTE: This is NOT the same as Compact ISO or PSP CISO,
 # though it has the same magic number.
@@ -901,6 +901,23 @@
 >>4	lelong	!0x200000
 >>>16	lelong	!0x800
 >>>>16	lelong	!0x4000		Compressed ISO CD image
+
+# JISO compressed ISO image format for PlayStation Portable
+# From: David Korth <gerbilsoft@gerbilsoft.com>
+0	string		JISO		PlayStation Portable JISO disc image
+>12	ulelong		>0		\b, original size %u bytes
+>6	uleshort	>0		\b, datablock size %u bytes
+
+# ZISO compressed ISO image format for PlayStation Portable
+# From: David Korth <gerbilsoft@gerbilsoft.com>
+0	string		ZISO		PlayStation Portable ZISO disc image
+>8	ulequad		>0		\b, original size %llu bytes
+>16	ulelong		>0		\b, datablock size %u bytes
+
+# DAX compressed ISO image format for PlayStation Portable
+# From: David Korth <gerbilsoft@gerbilsoft.com>
+0	string		DAX\0		PlayStation Portable DAX disc image
+>4	ulelong		>0		\b, original size %u bytes
 
 # From: Daniel Dawson <ddawson@icehouse.net>
 # SNES9x .smv "movie" file format.
