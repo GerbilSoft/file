@@ -26,3 +26,11 @@
 
 8	bequad  0xABADD068ADEAFD0C	Vulkan trace file, big-endian
 >0	beshort	x			\b, version %d
+
+# Wii U GX2 compiled shader binary file
+# Reference: https://nintendo-formats.com/libs/gfd/gfx2.html
+0	string	Gfx2
+>4	ubelong	0x20
+>>0x20	string	BLK{	Wii U GX2 compiled shader binary file
+!:mime	application/x-wiiu-gsh
+!:ext	gsh
